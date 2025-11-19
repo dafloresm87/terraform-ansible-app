@@ -1,0 +1,37 @@
+---
+- name: Deploy Flask app
+  hosts: web
+  become: yes
+
+  vars: 
+    app_dir: /opt/flaskapp
+
+  tasks:
+    - name: Install system dependencies
+      yum:
+        name: python3
+        state: present
+
+    - name: Install pip
+      yum:
+        name: python3-pip
+        state: present
+
+    - name: Create app directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+
+    - name: Copy application
+      copy:
+        src: ../app/
+        dest: "{{ app_dir }}/"
+
+    - name: Install requirements
+      pip:
+        requirements: "{{ app_dir }}/requirements.txt"
+
+    - name: Start app
+      shell: nohup python3 {{ app_dir }}/main.py &
+
+

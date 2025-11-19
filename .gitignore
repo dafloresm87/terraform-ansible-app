@@ -1,0 +1,7 @@
+.terraform/providers/
+.terraform.lock.hcl
+.terraform/modules/
+terraform.tfstate
+terraform.tfstate.*
+crash.log
+*.tfvars
